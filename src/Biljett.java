@@ -43,6 +43,10 @@ public abstract class Biljett {
         }
     }
 
+    public int getSlutpris() {
+        return grundpris - (grundpris * rabatt / 100);
+    }
+
     public int getBiljettId() {
         return biljettId;
     }
@@ -60,3 +64,32 @@ public abstract class Biljett {
     // Abstract method - Defines a common requirement for every concrete ticket subclass.
     public abstract void showInfo();
 }
+
+
+
+
+
+
+
+
+/* For adding up different rabat and still hold under the limit of MAX_RABATT
+/*
+Alternative solution:
+If the cinema allows customers to combine different discounts,
+we can use += instead of = and check that the total discount
+does not exceed MAX_RABATT.
+
+Not used in this project because we allow only one
+active discount per ticket.
+*/
+/* public void setRabatt(int rabatt) {
+    if (rabatt >= 0 && rabatt <= MAX_RABATT
+            && this.rabatt + rabatt <= MAX_RABATT) {
+
+        this.rabatt += rabatt;
+
+    } else {
+        System.out.println("Ogiltig rabatt! Max 50% totalt.");
+    }
+}
+* */
