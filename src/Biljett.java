@@ -8,7 +8,7 @@ public abstract class Biljett {
     private final int biljettId;
 
     // Business rules: maximum cinema capacity and allowed discount.
-    private static final int MAX_BILJETTER = 50;
+    private static final int MAX_BILJETTER = 50; // I am not implementing overbooking prevention in this phase.
     private static final int MAX_RABATT = 50;
 
     public Biljett(String biljett, int grundpris) {
@@ -35,7 +35,6 @@ public abstract class Biljett {
     }
 
     // Setter - Changes the discount only if the value is valid.
-    // If the value is invalid, the previous discount remains unchanged.
     public void setRabatt(int rabatt) {
         if (rabatt >= 0 && rabatt <= MAX_RABATT) {
             this.rabatt = rabatt;
@@ -53,5 +52,11 @@ public abstract class Biljett {
         return antalBiljetter;
     }
 
-    public abstract void visaBiljett();
+    // Checking the remaining tickets
+    public static int getLedigaBiljetter() {
+        return MAX_BILJETTER - antalBiljetter;
+    }
+
+    // Abstract method - Defines a common requirement for every concrete ticket subclass.
+    public abstract void showInfo();
 }
