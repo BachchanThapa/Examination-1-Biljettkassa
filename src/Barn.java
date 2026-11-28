@@ -6,10 +6,14 @@ public class Barn extends Biljett {
     @Override
     public void showInfo() {
 
-        System.out.println(getBiljett());
-        System.out.println(getGrundpris());
-        System.out.println(getRabatt());
-        System.out.println(getBiljettId());
+        System.out.println("Biljett Type: " + getBiljett());
+        System.out.println("Your seat nr. : " + getBiljettId());
+        System.out.println("Grundpris: " + getGrundpris());
+        // Show discount info iff a discount applied.
+        if (getRabatt() > 0) {
+            System.out.println("Rabatt: " + getRabatt() + "%");
+            System.out.println("\nNew price : " + getSlutpris() + " kr");
+        }
     }
 
 }
