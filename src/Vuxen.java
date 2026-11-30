@@ -12,7 +12,7 @@ public class Vuxen extends Biljett {
         // Show discount info iff a discount applied.
         if (getRabatt() > 0) {
             System.out.println("Rabatt: " + getRabatt() + "%");
-            System.out.println("\nNew price : " + getSlutpris() + " kr");
+            System.out.println("New price : " + getSlutpris() + " kr \n");
         }
 
     }
