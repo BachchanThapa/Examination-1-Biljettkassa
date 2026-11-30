@@ -30,3 +30,16 @@
 - Chose = because discounts should replace each other, not accumulate.
 - Tested valid, invalid, zero and repeated discounts.
 - Used int for prices to keep calculations in whole kronor.
+
+### Step 4 – Polymorphism and loops
+
+- Created a common method show(Biljett biljett).
+- Tested polymorphism using Barn and Vuxen objects.
+- Collected different ticket types in a Biljett array.
+- Used a for-each loop for two purposes:
+    - Displaying each ticket using polymorphism.
+    - Accumulating individual ticket prices using +=.
+- Displayed the total family price outside the loop.
+- Verified the total price of 220 kr.
+- Verified the remaining 42 seats.
+- Preserved earlier examples as learning references.
