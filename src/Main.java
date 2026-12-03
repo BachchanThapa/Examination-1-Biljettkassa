@@ -1,6 +1,6 @@
 public class Main {
     public static void main(String[] args) {
-        System.out.println("========================================");
+        System.out.println("\n========================================");
         System.out.println("  Välkommen till Filmstaden Karlstad!");
         System.out.println("========================================");
 
@@ -17,17 +17,9 @@ public class Main {
         barn13.showInfo();
         barn17.showInfo();
 
-        // Calculating the total price of all three child tickets.
-        int totalBarnPris = barn10.getSlutpris()
-                + barn13.getSlutpris()
-                + barn17.getSlutpris();
-
-        System.out.println("Total price: " + totalBarnPris + " kr \n");
-
-
         System.out.println("=================================");
         System.out.println("Remaining tickets : " + Biljett.getLedigaBiljetter() + " seats");
-        System.out.println("=================================");
+        System.out.println("=================================\n");
 
         Vuxen vuxen25 = new Vuxen();
         vuxen25.setRabatt(15);
@@ -77,13 +69,44 @@ public class Main {
 
         System.out.println("=================================");
         System.out.println("Remaining tickets : " + Biljett.getLedigaBiljetter() + " seats");
-        System.out.println("=================================");
+        System.out.println("=================================\n");
 
+        // PART 3 - Polymorphism and 3G_Boys booking.
+
+        System.out.println("\n========================================");
+        System.out.println("        3G_Boys - SUPER MARIO");
+        System.out.println("========================================");
+
+        // Let us  implement our 3G_Boys booking here.
+        // Now here we use the newly created Pensionar class along with the earlier classes
+        Pensionar granddad = new Pensionar();
+        granddad.setRabatt(50);
+        Vuxen dad = new Vuxen();
+        Barn son = new Barn();
+        son.setRabatt(50);
+
+        // Making an array of three types of classes here
+        Biljett[] boys3G = {granddad, dad, son};
+        // And let us calculate the total biljett price
+        int totalboys3GPris = 0;
+        // Now polymorphism- Process different tickets types using the same method inside the loop.
+        for (Biljett biljett : boys3G) {
+            show(biljett);
+            totalboys3GPris += biljett.getSlutpris();
+        }
+
+        System.out.println("Total 3G Boys price : " + totalboys3GPris + " kr \n");
+
+
+        System.out.println("=================================");
+        System.out.println("Remaining tickets : " + Biljett.getLedigaBiljetter() + " seats");
+        System.out.println("=================================\n");
     }
 
     // Polymorphism - This method can receive objects
     // from any concrete subclass of Biljett.
     public static void show(Biljett biljett) {
+
         biljett.showInfo();
     }
 }

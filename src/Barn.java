@@ -12,8 +12,10 @@ public class Barn extends Biljett {
         // Show discount info iff a discount applied.
         if (getRabatt() > 0) {
             System.out.println("Rabatt: " + getRabatt() + "%");
-            System.out.println("New price : " + getSlutpris() + " kr \n");
+            System.out.println("New price : " + getSlutpris() + " kr");
         }
+        // extra line
+        System.out.println();
     }
 
 }
